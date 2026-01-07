@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
-import { MenuController } from '@ionic/angular';
+import { AlertController, MenuController } from '@ionic/angular';
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
@@ -20,7 +20,8 @@ export class AppComponent {
   public labels = ['Family', 'Friends', 'Notes', 'Work', 'Travel', 'Reminders'];
   constructor(
     private router: Router,
-    private menuCtrl: MenuController
+    private menuCtrl: MenuController,
+    private alertCtrl: AlertController
   ) {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
@@ -29,7 +30,30 @@ export class AppComponent {
     });
   }
 
-  goTo(url:any){
+  async goTo(url:any){
+    const alert = await this.alertCtrl.create({
+      header: 'Logout',
+      message: 'Are you sure you want to logout?',
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+        },
+        {
+          text: 'Logout',
+          role: 'destructive',
+          handler: () => {
+            this.logout(url);
+          },
+        },
+      ],
+    });
+  
+    await alert.present();
+  }
+
+  logout(url:any){
+
     localStorage.setItem("onboardingDone","false");
     this.router.navigate(['/'+url]);
   }
