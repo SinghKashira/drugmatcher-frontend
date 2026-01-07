@@ -1,0 +1,7 @@
+{
+  "name": "drugMatcherFront",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

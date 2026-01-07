@@ -1,0 +1,28 @@
+.slide {
+  height: 100%;
+  padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+}
+
+.slide img {
+  width: 70%;
+  max-width: 260px;
+  margin-bottom: 32px;
+}
+
+.slide h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.slide p {
+  font-size: 15px;
+  color: #666;
+}

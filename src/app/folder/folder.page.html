@@ -1,0 +1,170 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title class="ion-text-center">Drug Info</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding drug-content" style="--padding-bottom: 10dvh;">
+  <div *ngIf="drug?.isMedical == 'yes'">
+    <!-- Brand -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>{{ drug?.brand_name || 'Unknown Brand' }}</ion-card-title>
+        <ion-card-subtitle>{{ drug?.generic_name }}</ion-card-subtitle>
+      </ion-card-header>
+    </ion-card>
+
+    <!-- Strength & Dosage -->
+    <ion-card>
+      <ion-item>
+        <ion-label>
+          <h3>Strength</h3>
+          <p>{{ drug?.strength || 'Not available' }}</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>
+          <h3>Dosage Form</h3>
+          <p>{{ drug?.dosage_form || 'Not specified' }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-card>
+
+    <!-- Ingredients -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Ingredients</ion-card-title>
+      </ion-card-header>
+
+      <ion-list>
+        <ion-item *ngFor="let ingredient of drug?.ingredients">
+          <ion-label>{{ ingredient }}</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card>
+
+    <!-- Salts -->
+    <ion-card *ngIf="drug?.salts?.length">
+      <ion-card-header>
+        <ion-card-title>Salts</ion-card-title>
+      </ion-card-header>
+
+      <ion-chip color="secondary" *ngFor="let salt of drug?.salts">
+        <ion-label>{{ salt }}</ion-label>
+      </ion-chip>
+    </ion-card>
+
+    <!-- Usage & Purpose -->
+    <ion-card>
+      <ion-item>
+        <ion-label>
+          <h3>Usage</h3>
+          <p>{{ drug?.usage || 'Not mentioned' }}</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>
+          <h3>Purpose</h3>
+          <p>{{ drug?.purpose || 'Not mentioned' }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-card>
+
+    <!-- Manufacturer -->
+    <ion-card>
+      <ion-item>
+        <ion-label>
+          <h3>Manufacturer</h3>
+          <p>{{ drug?.manufacturer || 'Unknown' }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-card>
+
+    <!-- Meta Information -->
+    <ion-card>
+      <ion-item>
+        <ion-label>Batch No</ion-label>
+        <ion-badge color="medium">{{ drug?.batch_no || 'N/A' }}</ion-badge>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Expiry Date</ion-label>
+        <ion-badge color="medium">{{ drug?.expiry_date || 'N/A' }}</ion-badge>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Region</ion-label>
+        <ion-badge color="primary">{{ drug?.region }}</ion-badge>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Source</ion-label>
+        <ion-badge color="tertiary">{{ drug?.source }}</ion-badge>
+      </ion-item>
+    </ion-card>
+
+    <!-- Confidence Score -->
+    <ion-card>
+      <ion-item>
+        <ion-label>
+          <h3>Confidence Score</h3>
+        </ion-label>
+        <ion-progress-bar
+          [value]="drug?.confidence_score"
+          color="success">
+        </ion-progress-bar>
+      </ion-item>
+
+      <ion-text color="medium" class="ion-padding">
+        {{ formatConfidence(drug?.confidence_score) }} confidence
+      </ion-text>
+    </ion-card>
+  </div>
+  <div *ngIf="drug?.isMedical == 'no'" class="ion-text-center ion-justify-content-center ion-align-items-center"
+  style="height: 70dvh; display: flex; font-size: 20px;">
+  Please upload an image of a medicine or healthcare product package only.
+  </div>
+  <div *ngIf="drug?.isMedical == 'none'" class="ion-text-center ion-justify-content-center ion-align-items-center"
+  style="height: 70dvh; display: flex; font-size: 20px;">
+  Upload a clear photo of the medicine wrapper to identify label details such as drug name, ingredients, strength, and manufacturer.
+  </div>
+</ion-content>
+
+
+
+<ion-footer>
+  <div >  
+    <ion-fab  vertical="bottom" horizontal="center" translucent="true">
+      <ion-fab-button (click)="fileInput.click()">
+        <ion-icon name="image-outline"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+
+
+    <input
+  #fileInput
+  type="file"
+  accept="image/*"
+  capture="environment"
+  hidden
+  (change)="goTo($event)"
+/>
+    
+    <ion-tab-bar slot="bottom" class="ion-no-border">
+      <ion-tab-button tab="tab-encounters">
+      </ion-tab-button>
+      <ion-tab-button tab="tab-conversations" class="comments">
+      </ion-tab-button>
+  
+      <svg height="50" viewBox="0 0 100 50" width="100" xmlns="http://www.w3.org/2000/svg"><path d="M100 0v50H0V0c.543 27.153 22.72 49 50 49S99.457 27.153 99.99 0h.01z" fill="red" fill-rule="evenodd"></path></svg>
+  
+      <ion-tab-button tab="tab-notifications" class="notifs">
+      </ion-tab-button>
+  
+      <ion-tab-button tab="tab-profile">
+      </ion-tab-button>
+    </ion-tab-bar>
+  </div>
+</ion-footer>
