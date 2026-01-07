@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, Router } from '@angular/router';
+import { ActivatedRouteSnapshot, CanActivate, Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
@@ -8,14 +8,18 @@ export class AuthGuard implements CanActivate {
 
   constructor(private router: Router) {}
 
-  canActivate(): boolean {
+  canActivate(route: ActivatedRouteSnapshot): boolean {
     const onboardingDone = localStorage.getItem('onboardingDone');
-    console.log("onboardingDone >> ",onboardingDone)
+    const requiresAuth = route.data['requiresAuth'];
+    console.log("requiresAuth >> ",requiresAuth)
    // const onboardingDone = localStorage.getItem('onboardingDone');
 
     // Example logic
-    if (onboardingDone === 'true') {
+    if (onboardingDone === 'true' && requiresAuth == false) {
       this.router.navigate(['/folder/inbox'])
+      return false;
+    }else 
+    if(requiresAuth == true && onboardingDone === 'false'){
       return false;
     }
 
