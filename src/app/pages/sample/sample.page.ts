@@ -35,6 +35,8 @@ export class SamplePage implements OnInit {
         "region": "US"
   };
 
+  selectedImageUrl:any = "assets/ossopan.jpeg";
+
   constructor() { }
 
   ngOnInit() {
