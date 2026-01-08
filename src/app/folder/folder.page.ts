@@ -32,6 +32,9 @@ export class FolderPage implements OnInit {
   uploadProgress: number = -1;
   uploadSuccess: boolean = false;
 
+
+  selectedImageUrl: string | null = "assets/ossopan.jpeg";
+
   //path:any = 'http://localhost:3000/filematcher/ocr'; //'http://localhost:3000/filematcher/uploads';
 
 
@@ -91,6 +94,8 @@ export class FolderPage implements OnInit {
       console.log("selectedFile before  >> ",this.selectedFile);
       this.selectedFile = await this.commonService.compressImage(this.selectedFile, 1280, 1280, 0.7);
 
+      this.selectedImageUrl = URL.createObjectURL(this.selectedFile);
+
       console.log("selectedFile  >> ",this.selectedFile);
 
 
@@ -139,45 +144,6 @@ export class FolderPage implements OnInit {
 
 
     }
-
-
-    // if (!this.selectedFile) {
-    //   this.error = 'Please select an image first';
-    //   return;
-    // }
-
-    // const formData = new FormData();
-    // formData.append('image', this.selectedFile);
-
-    // this.loading = true;
-    // this.progress = 0;
-    // this.responseData = null;
-
-    // console.log("formData >> ",formData)
-
-    // this.http.post(
-    //   this.path, // NestJS endpoint
-    //   formData,
-    //   {
-    //     reportProgress: true,
-    //     observe: 'events'
-    //   }
-    // ).subscribe({
-    //   next: (event: HttpEvent<any>) => {
-    //     if (event.type === HttpEventType.UploadProgress && event.total) {
-    //       this.progress = Math.round((event.loaded / event.total) * 100);
-    //     }
-
-    //     if (event.type === HttpEventType.Response) {
-    //       this.responseData = event.body;
-    //       this.loading = false;
-    //     }
-    //   },
-    //   error: (err) => {
-    //     this.error = err.error?.message || 'Upload failed';
-    //     this.loading = false;
-    //   }
-    // });
   }
 
 

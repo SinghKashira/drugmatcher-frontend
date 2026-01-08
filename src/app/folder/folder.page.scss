@@ -34,6 +34,7 @@ ion-menu-button {
 div{
 	ion-fab {
 		margin-bottom: env(safe-area-inset-bottom); /* fix notch ios*/
+		bottom: 5dvh;
 		ion-fab-button {
 			--box-shadow: none;
 		}
@@ -42,7 +43,7 @@ div{
 		--border: 0;
 		--background: transparent;
 		position: absolute;
-		bottom: 0;
+		bottom: 5dvh;
 		left:0; right: 0;
 		width: 100%;
 		&:after{
@@ -55,6 +56,8 @@ div{
 		}
 		ion-tab-button {
 			--background: var(--ion-color-gray);
+			pointer-events: none;   /* disables click */
+			cursor: default;        /* removes hand cursor */
 		}
 		ion-tab-button.comments {
 			margin-right: 0px;
@@ -77,21 +80,82 @@ div{
 
 
 .drug-content {
-	--padding-start: 12px;
-	--padding-end: 12px;
-	--padding-top: 12px;
-	--padding-bottom: 12px;
+	// --padding-start: 12px;
+	// --padding-end: 12px;
+	// --padding-top: 12px;
+	// --padding-bottom: 12px;
   
-	@media (min-width: 768px) {
-	  --padding-start: 20dvh;
-	  --padding-end: 20dvh;
-	  --padding-top: 20px;
-	  --padding-bottom: 20px;
-	}
+	// @media (min-width: 768px) {
+	//   --padding-start: 20dvh;
+	//   --padding-end: 20dvh;
+	//   --padding-top: 20px;
+	//   --padding-bottom: 20px;
+	// }
   
-	@media (min-width: 1200px) {
-		--padding-start: 40dvh;
-		--padding-end: 40dvh;
-	}
+	// @media (min-width: 1200px) {
+	// 	--padding-start: 40dvh;
+	// 	--padding-end: 40dvh;
+	// }
+  }
+  
+
+
+
+  
+  .drug-card {
+    border-radius: 16px;
+    overflow: hidden;
+    width: 60dvw;
+    left: 4.5dvw;
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .drug-card {
+    width: 75dvw;
+    left: 5dvw;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .drug-card {
+    width: 90dvw;
+    left: 5dvw;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .drug-card {
+    width: 85dvw;
+    left: 0.5dvw;
+  }
+}
+
+  
+  .drug-image img {
+    width: 40dvh;
+    height: 40dvh;
+    object-fit: cover;
+  }
+  
+  
+  .label {
+    font-size: 12px;
+    color: var(--ion-color-medium);
+  }
+  
+  .meta ion-badge {
+    margin: 4px 6px 4px 0;
+  }
+  
+  .confidence {
+    margin-top: 12px;
+  }
+  
+  ion-footer {
+	box-shadow: none !important;
+	border-top: none !important;
   }
   
