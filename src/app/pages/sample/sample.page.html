@@ -6,110 +6,158 @@
 </ion-header>
 
 <ion-content class="ion-padding drug-content" style="--padding-bottom: 10dvh;">
+  <div >
+
+    <ion-grid>
+      <ion-row>
   
-  <div *ngIf="drug?.isMedical === 'yes'">
-    <ion-card class="drug-card">
-  
-      <!-- 🔹 Header with Image -->
-      <div class="drug-image">
-        <img
-          [src]="selectedImageUrl"
-          alt="Drug Image"
-        />
-      </div>
-  
-      <ion-card-header>
-        <ion-card-title>{{ drug?.brand_name || 'Unknown Brand' }}</ion-card-title>
-        <ion-card-subtitle>{{ drug?.generic_name }}</ion-card-subtitle>
-      </ion-card-header>
-  
-      <ion-card-content>
-  
-        <!-- Strength & Dosage -->
-        <div class="section">
-          <ion-item lines="none">
-            <ion-icon name="fitness-outline" slot="start" color="primary"></ion-icon>
-            <ion-label>
-              <p class="label">Strength</p>
-              <strong>{{ drug?.strength || 'N/A' }}</strong>
-            </ion-label>
-          </ion-item>
-  
-          <ion-item lines="none">
-            <ion-icon name="medical-outline" slot="start" color="primary"></ion-icon>
-            <ion-label>
-              <p class="label">Dosage Form</p>
-              <strong>{{ drug?.dosage_form || 'N/A' }}</strong>
-            </ion-label>
-          </ion-item>
-        </div>
-  
-        <!-- Ingredients -->
-        <div class="section">
-          <h4>Ingredients</h4>
-          <ion-chip color="primary" *ngFor="let ingredient of drug?.ingredients">
-            <ion-label>{{ ingredient }}</ion-label>
-          </ion-chip>
-        </div>
-  
-        <!-- Salts -->
-        <div class="section" *ngIf="drug?.salts?.length">
-          <h4>Salts</h4>
-          <ion-chip color="primary" *ngFor="let salt of drug?.salts">
-            <ion-label>{{ salt }}</ion-label>
-          </ion-chip>
-        </div>
-  
-        <!-- Usage & Purpose -->
-        <div class="section">
-          <ion-item lines="none">
-            <ion-icon name="information-circle-outline" slot="start"></ion-icon>
-            <ion-label>
-              <p class="label">Usage</p>
-              <p>{{ drug?.usage || 'Not mentioned' }}</p>
-            </ion-label>
-          </ion-item>
-  
-          <ion-item lines="none">
-            <ion-icon name="clipboard-outline" slot="start"></ion-icon>
-            <ion-label>
-              <p class="label">Purpose</p>
-              <p>{{ drug?.purpose || 'Not mentioned' }}</p>
-            </ion-label>
-          </ion-item>
-        </div>
-  
-        <!-- Manufacturer -->
-        <div class="section">
-          <ion-item lines="none">
-            <ion-icon name="business-outline" slot="start"></ion-icon>
-            <ion-label>
-              <p class="label">Manufacturer</p>
-              <strong>{{ drug?.manufacturer || 'Unknown' }}</strong>
-            </ion-label>
-          </ion-item>
-        </div>
-  
-        <!-- Meta Info -->
-        <div class="meta">
-          <ion-badge>Batch: {{ drug?.batch_no || 'N/A' }}</ion-badge>
-          <ion-badge color="danger">Expiry: {{ drug?.expiry_date || 'N/A' }}</ion-badge>
-          <ion-badge color="primary">{{ drug?.region }}</ion-badge>
-          <ion-badge color="tertiary">{{ drug?.source }}</ion-badge>
-        </div>
-  
-        <!-- Confidence -->
-        <div class="confidence">
-          <p class="label">Confidence Score</p>
-          <ion-progress-bar
-            [value]="drug?.confidence_score"
-            color="success">
-          </ion-progress-bar>
-          <small>{{ formatConfidence(drug?.confidence_score) }} accuracy</small>
-        </div>
-  
-      </ion-card-content>
-    </ion-card>
+        <ion-col
+          size="12"
+          size-md="6"
+          *ngFor="let drug of drug; let i=index"
+          >
+            <div *ngIf="drug?.isMedical === 'yes'">
+
+
+                  <ion-card class="drug-card">
+                
+                    <!-- 🔹 Header with Image -->
+                    <div class="drug-image">
+                      <img
+                        [src]="selectedImageUrl[i]"
+                        alt="Drug Image"
+                      />
+                    </div>
+                
+                    <ion-card-header>
+                      <ion-card-title>{{ drug?.brand_name || 'Unknown Brand' }}</ion-card-title>
+                      <ion-card-subtitle>{{ drug?.generic_name }}</ion-card-subtitle>
+                    </ion-card-header>
+                
+                    <ion-card-content>
+                
+                      <!-- Strength & Dosage -->
+                      <div class="section">
+                        <ion-item lines="none">
+                          <ion-icon name="fitness-outline" slot="start" color="primary"></ion-icon>
+                          <ion-label>
+                            <p class="label">Strength</p>
+                            <strong>{{ drug?.strength || 'N/A' }}</strong>
+                          </ion-label>
+                        </ion-item>
+                
+                        <ion-item lines="none">
+                          <ion-icon name="medical-outline" slot="start" color="primary"></ion-icon>
+                          <ion-label>
+                            <p class="label">Dosage Form</p>
+                            <strong>{{ drug?.dosage_form || 'N/A' }}</strong>
+                          </ion-label>
+                        </ion-item>
+                      </div>
+
+
+
+
+                      <!-- Ingredients -->
+                      <div class="section">
+                        <h4>Ingredients</h4>
+                        <ion-chip color="primary" *ngFor="let ingredient of drug?.ingredients">
+                          <ion-label>{{ ingredient }}</ion-label>
+                        </ion-chip>
+                      </div>
+                
+                      <!-- Salts -->
+                      <div class="section" *ngIf="drug?.salts?.length">
+                        <h4>Salts</h4>
+                        <ion-chip color="primary" *ngFor="let salt of drug?.salts">
+                          <ion-label>{{ salt }}</ion-label>
+                        </ion-chip>
+                      </div>
+
+
+                      <!-- Meta Info -->
+                      <div class="meta">
+                        <ion-badge>Batch: {{ drug?.batch_no || 'N/A' }}</ion-badge>
+                        <ion-badge color="danger">Expiry: {{ drug?.expiry_date || 'N/A' }}</ion-badge>
+                        <ion-badge color="primary">{{ drug?.region }}</ion-badge>
+                        <ion-badge color="tertiary">{{ drug?.source }}</ion-badge>
+                      </div>
+
+
+
+                      <!-- View More / Less Wrapper -->
+                      <div class="section">
+
+                        <ion-button
+                          fill="clear"
+                          size="small"
+                          color="primary"
+                          (click)="toggleView(i)">
+                          {{ isExpanded(i) ? 'View Less' : 'View More' }}
+                          <ion-icon
+                            [name]="isExpanded(i) ? 'chevron-up-outline' : 'chevron-down-outline'"
+                            slot="end">
+                          </ion-icon>
+                        </ion-button>
+
+                      </div>
+
+
+                      <div *ngIf="isExpanded(i)">
+                
+                
+                        <!-- Usage & Purpose -->
+                        <div class="section">
+                          <ion-item lines="none">
+                            <ion-icon name="information-circle-outline" slot="start"></ion-icon>
+                            <ion-label>
+                              <p class="label">Usage</p>
+                              <p>{{ drug?.usage || 'Not mentioned' }}</p>
+                            </ion-label>
+                          </ion-item>
+                  
+                          <ion-item lines="none">
+                            <ion-icon name="clipboard-outline" slot="start"></ion-icon>
+                            <ion-label>
+                              <p class="label">Purpose</p>
+                              <p>{{ drug?.purpose || 'Not mentioned' }}</p>
+                            </ion-label>
+                          </ion-item>
+                        </div>
+                  
+                        <!-- Manufacturer -->
+                        <div class="section">
+                          <ion-item lines="none">
+                            <ion-icon name="business-outline" slot="start"></ion-icon>
+                            <ion-label>
+                              <p class="label">Manufacturer</p>
+                              <strong>{{ drug?.manufacturer || 'Unknown' }}</strong>
+                            </ion-label>
+                          </ion-item>
+                        </div>
+                  
+                  
+                        <!-- Confidence -->
+                        <div class="confidence">
+                          <p class="label">Confidence Score</p>
+                          <ion-progress-bar
+                            [value]="drug?.confidence_score"
+                            color="success">
+                          </ion-progress-bar>
+                          <small>{{ formatConfidence(drug?.confidence_score) }} accuracy</small>
+                        </div>
+                    </div>
+                
+                    </ion-card-content>
+                  </ion-card>
+
+
+            </div>
+
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
   </div>
   
 

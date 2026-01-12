@@ -8,7 +8,10 @@ import { Component, OnInit } from '@angular/core';
 })
 export class SamplePage implements OnInit {
 
-  drug:any= {
+
+  showMore = false;
+  indexNum:any;
+  drug:any= [{
     "isMedical":"yes",
     "brand_name": "OSSOPAN XT",
         "generic_name": "Calcium Carbonate",
@@ -33,9 +36,58 @@ export class SamplePage implements OnInit {
         "confidence_score": 0.9,
         "source": "image",
         "region": "US"
-  };
+  },
+  {
+    "isMedical": "yes",
+        "brand_name": null,
+        "generic_name": null,
+        "ingredients": [
+            "Dextromethorphan Hydrobromide",
+            "Phenylephrine Hydrochloride",
+            "Chlorpheniramine Maleate"
+        ],
+        "salts": [],
+        "strength": "10 mg",
+        "dosage_form": "syrup",
+        "usage": "as directed by the Physician",
+        "purpose": null,
+        "expiry_date": null,
+        "batch_no": null,
+        "manufacturer": "Ultra Drug Formulations Pvt. Ltd.",
+        "confidence_score": 0.7,
+        "source": "image",
+        "region": "US"
+  },
 
-  selectedImageUrl:any = "assets/ossopan.jpeg";
+  {
+    "isMedical": "yes",
+        "brand_name": null,
+        "generic_name": null,
+        "ingredients": [
+            "Clobetasol Propionate",
+            "Neomycin Sulphate",
+            "Miconazole Nitrate",
+            "Chlorocresol"
+        ],
+        "salts": [],
+        "strength": [
+            "0.05% w/w",
+            "0.5% w/w",
+            "2.0% w/w",
+            "0.1% w/w"
+        ],
+        "dosage_form": "cream",
+        "usage": "As directed by the Physician.",
+        "purpose": "For External Use Only.",
+        "expiry_date": null,
+        "batch_no": "JK/01/05-06/99",
+        "manufacturer": "Ind-Swift Limited",
+        "confidence_score": 1,
+        "source": "image",
+        "region": "US"
+  }];
+
+  selectedImageUrl:any = ["assets/ossopan.jpeg","assets/syrup.jpeg","assets/tube.jpeg"];
 
   constructor() { }
 
@@ -45,5 +97,27 @@ export class SamplePage implements OnInit {
   formatConfidence(score: number): string {
     return `${Math.round(score * 100)}%`;
   }
+
+
+
+// toggleView(index:any) {
+//   console.log("index",index);
+//   this.showMore = !this.showMore;
+//   this.indexNum = index;
+// }
+
+expandedIndexes: Set<number> = new Set();
+
+toggleView(index: number) {
+  if (this.expandedIndexes.has(index)) {
+    this.expandedIndexes.delete(index);
+  } else {
+    this.expandedIndexes.add(index);
+  }
+}
+
+isExpanded(index: number): boolean {
+  return this.expandedIndexes.has(index);
+}
 
 }
