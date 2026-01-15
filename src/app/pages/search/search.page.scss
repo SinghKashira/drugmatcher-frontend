@@ -1,0 +1,56 @@
+.drug-card {
+    border-radius: 16px;
+    overflow: hidden;
+    width: 33dvw;
+    //left: 1dvw;
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .drug-card {
+    width: 75dvw;
+    left: 5dvw;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .drug-card {
+    width: 90dvw;
+    left: 5dvw;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .drug-card {
+    width: 85dvw;
+    left: 0.5dvw;
+  }
+}
+
+  
+  .drug-image img {
+    width: 40dvh;
+    height: 40dvh;
+    object-fit: cover;
+  }
+  
+  // .section {
+  //   margin-bottom: 16px;
+  // }
+  
+  .label {
+    font-size: 12px;
+    color: var(--ion-color-medium);
+   // margin-bottom: 2px;
+  }
+  
+  .meta ion-badge {
+    margin: 4px 6px 4px 0;
+  }
+  
+  .confidence {
+    margin-top: 12px;
+  }
+  

@@ -15,6 +15,7 @@ export class AppComponent {
   public appPages = [
     { title: 'Extract Data', url: '/folder/inbox', icon: 'mail' },
     { title: 'Sample Data', url: '/sample', icon: 'document' },
+    { title: 'My Searched Data', url: '/search', icon: 'search' },
     { title: 'Logout', url: 'onboard', icon: 'log-out' },
   ];
   public labels = ['Family', 'Friends', 'Notes', 'Work', 'Travel', 'Reminders'];

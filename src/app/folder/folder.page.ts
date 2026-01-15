@@ -6,6 +6,7 @@ import { ToastController } from '@ionic/angular';
 import { CommonService } from '../services/common.service';
 import { environment } from 'src/environments/environment.prod';
 import { constant } from '../services/constant';
+import { SearchLogService } from '../services/search-log';
 
 
 @Component({
@@ -37,6 +38,7 @@ export class FolderPage implements OnInit {
 
   //path:any = 'http://localhost:3000/filematcher/ocr'; //'http://localhost:3000/filematcher/uploads';
 
+  sessionId:any;
 
   drug:any= {
     "isMedical":"none",
@@ -67,10 +69,14 @@ export class FolderPage implements OnInit {
 
   constructor(
     private http: HttpClient,
-    private commonService: CommonService
-  ) {}
+    private commonService: CommonService,
+    private searchService: SearchLogService
+  ) {
+    this.sessionId = localStorage.getItem("sessionId")
+  }
 
   ngOnInit() {
+    
     this.folder = this.activatedRoute.snapshot.paramMap.get('id') as string;
   }
 
@@ -113,7 +119,7 @@ export class FolderPage implements OnInit {
         formData.append('file', this.selectedFile);
 
         console.log("formData >> ",formData)
-        this.commonService.presentLoader(constant.waitAmoment);
+       // this.commonService.presentLoader(constant.waitAmoment);
          // ✅ RESET input so change fires again
           input.value = '';
 
@@ -122,10 +128,17 @@ export class FolderPage implements OnInit {
           reportProgress: true,
           observe: 'events',
         }).subscribe((event:any) => {
-          console.log("innnnn",event);
+          console.log("innnnn onne",event);
           if(event?.body?.success){
             this.commonService.dismissLoader();
             this.drug = event?.body?.extracted_data;
+            console.log("drug >> ",event?.body.extracted_data);
+            console.log("event?.body.extracted_data >> ",JSON.stringify(this.drug));
+            const obj = {
+              results: this.drug
+            };
+            
+           this.searchService.saveLog(obj,this.sessionId);
           }
           
           // if (event.type === HttpEventType.UploadProgress) {

@@ -26,6 +26,10 @@ export const routes: Routes = [
     loadChildren: () => import('./pages/sample/sample.module').then( m => m.SamplePageModule),
     canActivate: [AuthGuard],
     data: { requiresAuth: true }
+  },
+  {
+    path: 'search',
+    loadChildren: () => import('./pages/search/search.module').then( m => m.SearchPageModule)
   }
 ];
 
